@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UZZ - Kelola Paket</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#0f172a;color:#fff;padding:14px}
+h1{font-size:20px;margin:4px 0 2px}.sub{color:#94a3b8;font-size:13px;margin-bottom:12px}
+input,select{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0;background:#1e293b;color:#fff}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.btn-add{width:100%;background:#22c55e;color:#000;margin:8px 0}.card{background:#1e293b;border-radius:14px;padding:12px;margin:10px 0;border-left:5px solid #22c55e}
+.card.expired{border-left-color:#ef4444}.card.soon{border-left-color:#f59e0b}
+.name{font-weight:800;font-size:16px}.hp{color:#94a3b8;font-size:13px}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}.ext{background:#22c55e}.wa{background:#25D366}.del{background:#334155;color:#fff}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;background:#22c55e;color:#000;margin-top:6px}
+</style></head>
+<body>
+<h1>🛜 UZZ - Kelola Paket</h1><div class="sub">Perpanjangan Mingguan / Bulanan - Auto +7 / +30 Hari</div>
+<input id="nama" placeholder="Nama Pelanggan - ex: BUNDA AZRIL">
+<input id="hp" placeholder="No HP - ex: 087879..." inputmode="numeric">
+<select id="paket"><option value="7">Paket Mingguan (+7 Hari)</option><option value="30">Paket Bulanan (+30 Hari)</option></select>
+<input id="tgl" type="date">
+<button class="btn-add" onclick="tambah()">+ TAMBAH PELANGGAN</button>
+<input id="cari" placeholder="🔍 Cari nama / no HP..." oninput="tampil()">
+<div id="list"></div>
+<script>
+let data=JSON.parse(localStorage.getItem('uzz')||'[]');
+function save(){localStorage.setItem('uzz',JSON.stringify(data));tampil()}
+function tambah(){
+  let n=nama.value.trim(),h=hp.value.trim(),p=+paket.value,t=tgl.value;
+  if(!n||!h||!t) return alert('Isi Nama, No HP, dan Tanggal Berakhir dulu!');
+  data.push({n,h,p,t,aktif:[t]});nama.value=hp.value=tgl.value='';save();
+}
+function fmt(d){let x=new Date(d+'T00:00:00');return x.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase()}
+function sisa(t){return Math.ceil((new Date(t+'T00:00:00')-new Date(new Date().toDateString()))/86400000)}
+function tampil(){
+  let q=(cari.value||'').toLowerCase();
+  let list=data.map((v,i)=>({...v,i})).filter(v=>v.n.toLowerCase().includes(q)||v.h.includes(q));
+  list.sort((a,b)=>a.t.localeCompare(b.t));
+  listEl.innerHTML=list.map(v=>{
+    let s=sisa(v.t), cls=s<0?'expired':s<=2?'soon':'';
+    let st=s<0?`LEWAT ${-s} HARI`:s==0?'HABIS HARI INI':`${s} HARI LAGI`;
+    return `<div class="card ${cls}"><div class="name">${v.n}</div><div class="hp">${v.h} • ${v.p==7?'MINGGUAN':'BULANAN'}</div>
+    <div>Berakhir: <b>${fmt(v.t)}</b></div><span class="badge">${st}</span>
+    <div style="font-size:12px;color:#94a3b8;margin-top:6px">Aktivasi: ${v.aktif.map(fmt).join(' • ')}</div>
+    <div class="row"><button class="ext" onclick="perpanjang(${v.i})">+ PERPANJANG ${v.p==7?'7 HARI':'30 HARI'}</button>
+    <button class="wa" onclick="wa(${v.i})">WA</button><button class="del" onclick="hapus(${v.i})">✕</button></div></div>`
+  }).join('')||'<p style="color:#94a3b8;text-align:center;margin-top:20px">Belum ada pelanggan.<br>Tambah dari data WA lu di atas.</p>';
+}
+function perpanjang(i){let d=new Date(data[i].t+'T00:00:00');d.setDate(d.getDate()+data[i].p);let nt=d.toISOString().slice(0,10);data[i].t=nt;data[i].aktif.push(nt);save()}
+function hapus(i){if(confirm('Hapus '+data[i].n+'?')){data.splice(i,1);save()}}
+function wa(i){let v=data[i];let msg=`Halo ${v.n}, paket UZZ anda sudah diperpanjang sampai ${fmt(v.t)}. Terima kasih 🙏`;window.open(`https://wa.me/62${v.h.replace(/^0/,'').replace(/[^0-9]/g,'')}?text=${encodeURIComponent(msg)}`)}
+let listEl=document.getElementById('list');tampil();
+</script></body></html>
