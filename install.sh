@@ -102,7 +102,7 @@ green='\e[0;32m'
 NC='[0m'
 MYIP=$(curl -sS ipv4.icanhazip.com || curl -sS ifconfig.me || echo "127.0.0.1")
 clear
-data_ip="https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/ip"
+data_ip="https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/ip"
 izin_entry=$(curl -m 10 -sS "$data_ip" | grep -w "$MYIP" | head -n1)
 
 if [ -z "$izin_entry" ]; then
