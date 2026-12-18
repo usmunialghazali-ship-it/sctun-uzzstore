@@ -1062,4 +1062,7 @@ sleep 2
 sync && echo 3 > /proc/sys/vm/drop_caches 2>/dev/null || true
 printf "\033[2J\033[3J\033[H"
 chmod +x /usr/local/sbin/menu 2>/dev/null || true
+systemctl enable xray nginx 2>/dev/null || true
+systemctl restart xray 2>/dev/null || true
+systemctl restart nginx 2>/dev/null || true
 exec /usr/local/sbin/menu
