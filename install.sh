@@ -20,8 +20,8 @@ LIME='[38;5;155m'
 ungu="[38;5;99m"
 NC='[0m'
 TIMES="10"
-CHATID="04991788"
-KEY="7297710499:AAEVRmVrWw8OlE2ssUxew3h6PVGq_cU_AHM"
+CHATID="$2"
+KEY="$1"
 URL="https://api.telegram.org/bot$KEY/sendMessage"
 clear
 export IP=$( curl -sS icanhazip.com )
