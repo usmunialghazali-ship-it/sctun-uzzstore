@@ -20,8 +20,8 @@ LIME='[38;5;155m'
 ungu="[38;5;99m"
 NC='[0m'
 TIMES="10"
-CHATID="$2"
-KEY="$1"
+CHATID="04991788"
+KEY="7297710499:AAEVRmVrWw8OlE2ssUxew3h6PVGq_cU_AHM"
 URL="https://api.telegram.org/bot$KEY/sendMessage"
 clear
 export IP=$( curl -sS icanhazip.com )
@@ -102,7 +102,7 @@ green='\e[0;32m'
 NC='[0m'
 MYIP=$(curl -sS ipv4.icanhazip.com || curl -sS ifconfig.me || echo "127.0.0.1")
 clear
-data_ip="https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/ip"
+data_ip="https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/ip"
 izin_entry=$(curl -m 10 -sS "$data_ip" | grep -w "$MYIP" | head -n1)
 
 if [ -z "$izin_entry" ]; then
@@ -139,7 +139,7 @@ echo "$expx" >/usr/bin/e
 echo -e "${green}[✓] Lisensi IP Terverifikasi: $username ($expx)${NC}"
 sleep 1
 clear
-REPO="https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/"
+REPO="https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/"
 start=$(date +%s)
 secs_to_human() {
 echo "Installation time : $((${1} / 3600)) hours $(((${1} / 60) % 60)) minute's $((${1} % 60)) seconds"
@@ -331,7 +331,7 @@ print_success "Hore Domain Mu"
 clear
 restart_system(){
 MYIP=$(curl -sS ipv4.icanhazip.com || curl -sS ifconfig.me || echo "$IP")
-USRSC=$(curl -sS https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/ip | grep -w "$MYIP" | awk '{print $2}')
+USRSC=$(curl -sS https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/ip | grep -w "$MYIP" | awk '{print $2}')
 [ -z "$USRSC" ] && USRSC="$username"
 [ -z "$USRSC" ] && USRSC="Client"
 [ -z "$domain" ] && domain=$(cat /etc/xray/domain 2>/dev/null || cat /root/domain 2>/dev/null || echo "-")
@@ -905,9 +905,9 @@ echo 'export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:
 echo 'alias menu="/usr/local/sbin/menu"' >> /root/.bashrc
 
 # 4. Initialize safe /etc/botapi.conf
-cat >/etc/botapi.conf <<BOTEOF
-export KEYAPI="$KEY"
-export CHATID="$CHATID"
+cat >/etc/botapi.conf <<'BOTEOF'
+export KEYAPI="7297710499:AAEVRmVrWw8OlE2ssUxew3h6PVGq_cU_AHM"
+export CHATID="04991788"
 BOTEOF
 chmod 600 /etc/botapi.conf
 
@@ -1061,8 +1061,4 @@ echo -e "Menu akan dibuka..."
 sleep 2
 sync && echo 3 > /proc/sys/vm/drop_caches 2>/dev/null || true
 printf "\033[2J\033[3J\033[H"
-chmod +x /usr/local/sbin/menu 2>/dev/null || true
-systemctl enable xray nginx 2>/dev/null || true
-systemctl restart xray 2>/dev/null || true
-systemctl restart nginx 2>/dev/null || true
 exec /usr/local/sbin/menu
