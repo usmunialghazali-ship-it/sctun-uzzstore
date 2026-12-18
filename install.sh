@@ -905,9 +905,9 @@ echo 'export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:
 echo 'alias menu="/usr/local/sbin/menu"' >> /root/.bashrc
 
 # 4. Initialize safe /etc/botapi.conf
-cat >/etc/botapi.conf <<'BOTEOF'
-export KEYAPI="7297710499:AAEVRmVrWw8OlE2ssUxew3h6PVGq_cU_AHM"
-export CHATID="04991788"
+cat >/etc/botapi.conf <<BOTEOF
+export KEYAPI="$KEY"
+export CHATID="$CHATID"
 BOTEOF
 chmod 600 /etc/botapi.conf
 
