@@ -34,11 +34,11 @@ tput cnorm
 }
 res1() {
 # --- Apply Network & SSH Stability Anti-Disconnect Settings ---
-wget -q -O /etc/ssh/sshd_config "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/sshd"
+wget -q -O /etc/ssh/sshd_config "https://raw.githubusercontent.com/usmuni/sctun-uzzstore/main/limit/sshd"
 chmod 600 /etc/ssh/sshd_config
-wget -q -O /etc/default/dropbear "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/dropbear.conf"
+wget -q -O /etc/default/dropbear "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/dropbear.conf"
 chmod 644 /etc/default/dropbear
-wget -q -O /etc/nginx/conf.d/xray.conf "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/xray.conf"
+wget -q -O /etc/nginx/conf.d/xray.conf "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/xray.conf"
 domain=$(cat /etc/xray/domain 2>/dev/null || cat /root/domain 2>/dev/null || echo "localhost")
 sed -i "s/xxx/${domain}/g" /etc/nginx/conf.d/xray.conf
 
@@ -51,11 +51,11 @@ systemctl daemon-reload >/dev/null 2>&1
 systemctl restart ssh >/dev/null 2>&1 || service ssh restart >/dev/null 2>&1
 systemctl restart dropbear >/dev/null 2>&1 || service dropbear restart >/dev/null 2>&1
 systemctl restart nginx >/dev/null 2>&1
-wget -q -O /usr/bin/ws "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/ws"
+wget -q -O /usr/bin/ws "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/ws"
 chmod +x /usr/bin/ws
-wget -q -O /usr/bin/tun.conf "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/tun.conf"
+wget -q -O /usr/bin/tun.conf "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/tun.conf"
 chmod 644 /usr/bin/tun.conf
-wget -q -O /etc/systemd/system/ws.service "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/ws.service"
+wget -q -O /etc/systemd/system/ws.service "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/ws.service"
 chmod +x /etc/systemd/system/ws.service
 systemctl daemon-reload >/dev/null 2>&1
 systemctl restart ws >/dev/null 2>&1
@@ -64,8 +64,8 @@ systemctl restart ws >/dev/null 2>&1
 systemctl disable --now haproxy 2>/dev/null || true
 apt remove -y haproxy 2>/dev/null || true
 rm -rf /etc/haproxy
-wget -q -O /etc/nginx/nginx.conf "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/nginx.conf"
-wget -q -O /etc/nginx/conf.d/xray.conf "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/xray.conf"
+wget -q -O /etc/nginx/nginx.conf "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/nginx.conf"
+wget -q -O /etc/nginx/conf.d/xray.conf "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/xray.conf"
 domain=$(cat /etc/xray/domain 2>/dev/null || cat /root/domain 2>/dev/null || echo "localhost")
 sed -i "s/xxx/${domain}/g" /etc/nginx/conf.d/xray.conf
 systemctl restart nginx 2>/dev/null || true
@@ -81,7 +81,7 @@ esac
 
 if [ ! -f /usr/local/bin/xray ] || ! /usr/local/bin/xray version >/dev/null 2>&1; then
     if [ "$ARCH_XRAY" = "64" ]; then
-        wget -q -O /tmp/xray.zip "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/xray.zip"
+        wget -q -O /tmp/xray.zip "https://raw.githubusercontent.com/usmunialghazali-ship-itamav/sctun-uzzstore/main/limit/xray.zip"
     else
         wget -q -O /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/download/v25.8.31/Xray-linux-${ARCH_XRAY}.zip" || \
         wget -q -O /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-${ARCH_XRAY}.zip"
