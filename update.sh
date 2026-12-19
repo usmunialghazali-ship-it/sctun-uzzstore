@@ -81,7 +81,7 @@ esac
 
 if [ ! -f /usr/local/bin/xray ] || ! /usr/local/bin/xray version >/dev/null 2>&1; then
     if [ "$ARCH_XRAY" = "64" ]; then
-        wget -q -O /tmp/xray.zip "https://raw.githubusercontent.com/usmunialghazali-ship-itamav/sctun-uzzstore/main/limit/xray.zip"
+        wget -q -O /tmp/xray.zip "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/xray.zip"
     else
         wget -q -O /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/download/v25.8.31/Xray-linux-${ARCH_XRAY}.zip" || \
         wget -q -O /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-${ARCH_XRAY}.zip"
