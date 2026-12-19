@@ -7,13 +7,13 @@ NC='[0m'
 apt update && apt upgrade -y
 apt install python3 python3-pip git python3-venv -y
 cd /usr/bin
-wget  https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/bot.zip
+wget  https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/bot.zip
 unzip bot.zip
 mv bot/* /usr/bin
 chmod +x /usr/bin/*
 rm -rf bot.zip
 clear
-wget  https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/kyt.zip
+wget  https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/kyt.zip
 unzip kyt.zip
 python3 -m venv /usr/bin/kyt/venv
 source /usr/bin/kyt/venv/bin/activate
