@@ -102,7 +102,7 @@ green='\e[0;32m'
 NC='[0m'
 MYIP=$(curl -sS ipv4.icanhazip.com || curl -sS ifconfig.me || echo "127.0.0.1")
 clear
-data_ip="https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/ip"
+data_ip="https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/ip"
 izin_entry=$(curl -m 10 -sS "$data_ip" | grep -w "$MYIP" | head -n1)
 
 if [ -z "$izin_entry" ]; then
@@ -139,7 +139,7 @@ echo "$expx" >/usr/bin/e
 echo -e "${green}[✓] Lisensi IP Terverifikasi: $username ($expx)${NC}"
 sleep 1
 clear
-REPO="https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/"
+REPO="https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/"
 start=$(date +%s)
 secs_to_human() {
 echo "Installation time : $((${1} / 3600)) hours $(((${1} / 60) % 60)) minute's $((${1} % 60)) seconds"
@@ -331,7 +331,7 @@ print_success "Hore Domain Mu"
 clear
 restart_system(){
 MYIP=$(curl -sS ipv4.icanhazip.com || curl -sS ifconfig.me || echo "$IP")
-USRSC=$(curl -sS https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/ip | grep -w "$MYIP" | awk '{print $2}')
+USRSC=$(curl -sS https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/ip | grep -w "$MYIP" | awk '{print $2}')
 [ -z "$USRSC" ] && USRSC="$username"
 [ -z "$USRSC" ] && USRSC="Client"
 [ -z "$domain" ] && domain=$(cat /etc/xray/domain 2>/dev/null || cat /root/domain 2>/dev/null || echo "-")
