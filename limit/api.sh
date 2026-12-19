@@ -61,7 +61,7 @@ echo -e "${green}âœ… Node.js v$NODE_VERSION already up-to-date.${neutral}"
 fi
 if [ ! -f /usr/bin/api-ari/api.js ]; then
 echo -e "${blue}ðŸ“ Downloading API-IZZ package...${neutral}"
-curl -sL "https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/api-ari.zip" -o /usr/bin/api-ari.zip
+curl -sL "https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/api-ari.zip" -o /usr/bin/api-ari.zip
 cd /usr/bin && unzip api-ari.zip >/dev/null 2>&1
 rm api-ari.zip* && chmod +x api-ari/* && cd
 fi
