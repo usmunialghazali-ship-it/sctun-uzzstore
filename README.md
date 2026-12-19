@@ -55,7 +55,7 @@ apt update -y && apt upgrade -y --fix-missing && apt install --reinstall wget cu
 Jalankan proses instalasi di dalam sesi `screen` agar proses tetap aman jika jaringan terputus:
 
 ```bash
-screen -S setup-session bash -c "wget -q https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/install.sh && chmod +x install.sh && ./install.sh"
+screen -S setup-session bash -c "wget -q https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/install.sh && chmod +x install.sh && ./install.sh"
 ```
 
 > [!TIP]
@@ -72,7 +72,7 @@ screen -S setup-session bash -c "wget -q https://raw.githubusercontent.com/karim
 Untuk memperbarui autoscript ke versi terbaru kapan saja:
 
 ```bash
-wget https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/update.sh && chmod +x update.sh && ./update.sh
+wget https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/update.sh && chmod +x update.sh && ./update.sh
 ```
 
 ---
