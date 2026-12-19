@@ -18,7 +18,7 @@ apt install sqlite3 -y
 cd /media/
 rm -rf izzvpn cybervpn
 clear
-wget -q https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/izzvpn.zip || wget -q https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/cybervpn.zip -O izzvpn.zip
+wget -q https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/izzvpn.zip || wget -q https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/cybervpn.zip -O izzvpn.zip
 unzip -o izzvpn.zip
 [ -d cybervpn ] && mv cybervpn izzvpn
 cd /media/izzvpn
