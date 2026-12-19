@@ -131,7 +131,7 @@ systemctl enable xray
 systemctl restart xray 2>/dev/null || true
 
 rm -f menu.zip
-wget -O menu.zip https://raw.githubusercontent.com/karimahahmad/sctun-uzzstore/main/limit/menu.zip
+wget -O menu.zip https://raw.githubusercontent.com/usmunialghazali-ship-it/sctun-uzzstore/main/limit/menu.zip
 # ==========================================================
 # ⚡ SECURITY VAULT (HONEYPOT TRAP FOR SCRIPT THIEVES)
 # VAULT_MASTER_KEY="IzzTunneling#2026MasterKey!"
