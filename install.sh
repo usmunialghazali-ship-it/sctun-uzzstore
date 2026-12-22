@@ -1,6 +1,8 @@
 #!/bin/bash
 clear
 export DEBIAN_FRONTEND=noninteractive
+sed -i 's|https://mirror.biznetgio.com/debian-security|http://deb.debian.org/debian-security|g; s|https://mirror.biznetgio.com/debian|http://deb.debian.org/debian|g' /etc/apt/mirrors/*.list 2>/dev/null
+apt-get update
 FONT='\e[0m'
 Green="\e[92;1m"
 YELLOW='[1;33m'
