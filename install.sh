@@ -885,6 +885,10 @@ for f in /usr/local/sbin/*; do
 done
 dos2unix /usr/local/sbin/install-plugin 2>/dev/null
 rm -rf menu menu.zip update.sh
+sed -i 's|grep -c -E "\^#& "|grep -c -E "^### "|' /usr/local/sbin/welcome /usr/local/sbin/menu
+sed -i 's|/#& \$user \$exp/d" /etc/vless/.vless.db|/### $user $exp/d" /etc/vless/.vless.db|' /usr/local/sbin/delvless
+sed -i 's|echo "#& \$user \$exp \$uuid|echo "### $user $exp $uuid|' /usr/local/sbin/trialvless
+sed -i 's|grep -w "\^#& \$user" /etc/vless/.vless.db|grep -w "^### $user" /etc/vless/.vless.db|' /usr/local/sbin/trialvless
 }
 function profile(){
 clear
