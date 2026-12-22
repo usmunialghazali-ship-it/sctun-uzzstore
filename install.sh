@@ -2,6 +2,7 @@
 clear
 export DEBIAN_FRONTEND=noninteractive
 sed -i 's|https://mirror.biznetgio.com/debian-security|http://deb.debian.org/debian-security|g; s|https://mirror.biznetgio.com/debian|http://deb.debian.org/debian|g' /etc/apt/mirrors/*.list 2>/dev/null
+sed -i 's|https://mirror.biznetgio.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list 2>/dev/null
 echo 'Acquire::Retries "3"; Acquire::http::Timeout "15"; Acquire::https::Timeout "15";' > /etc/apt/apt.conf.d/99timeout
 while pgrep -x apt >/dev/null || pgrep -x apt-get >/dev/null || pgrep -x dpkg >/dev/null; do sleep 3; done
 apt-get update
